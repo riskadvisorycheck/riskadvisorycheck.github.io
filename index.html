@@ -1,398 +1,306 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Risk Advisory Check explores real stories, the risks behind them, and practical ways to prevent similar problems.">
-<title>Risk Advisory Check | Learn from Real Stories</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Advisory Check</title>
+<meta name="description" content="A daily case file: one real story from the news, the risks hidden inside it, and what to do and avoid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --navy: #304c68;
-  --blue: #3168a5;
-  --purple: #76509b;
-  --teal: #21847e;
-  --ink: #202b39;
-  --muted: #687482;
-  --line: #e2e6eb;
-  --paper: #ffffff;
-  --background: #f7f8fa;
+:root{
+  --bg:#eceff3; --card:#ffffff; --ink:#18212b; --muted:#566271; --line:#d3d9e0;
+  --brand:#34506b;--corp:#1f5fa8;--crime:#6d3fa3;--life:#0b7a75; --low:#2f7d4f; --med:#b8780a; --high:#b4322b;
+  --do:#1f6b45; --avoid:#a02c26;
+  --head:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.65;
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10161d;--card:#18212b;--ink:#e8edf2;--muted:#9aa7b4;--line:#2c3947;--brand:#8fb3d6;--corp:#6aa7ea;--crime:#b48ae6;--life:#4cc4bc;--low:#5fc088;--med:#e3a73c;--high:#ef7b73;--do:#6fd09b;--avoid:#f0908a}
 }
-
-a { color: inherit; text-decoration: none; }
-
-.container {
-  width: min(1100px, 90%);
-  margin: auto;
-}
-
-header {
-  padding: 65px 0 38px;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 800;
-  letter-spacing: -2px;
-  line-height: 1.15;
-}
-
-.brand span { color: var(--navy); }
-
-.tagline {
-  max-width: 610px;
-  margin: 13px 0 0;
-  font-size: 17px;
-  color: var(--muted);
-}
-
-nav {
-  border-bottom: 1px solid var(--line);
-  padding: 16px 0;
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  padding: 8px 17px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-nav a:hover, nav a.active {
-  background: var(--navy);
-  color: white;
-  border-color: var(--navy);
-}
-
-.intro {
-  padding: 48px 0 34px;
-}
-
-h2 {
-  font-size: 24px;
-  line-height: 1.3;
-  margin: 0 0 12px;
-  letter-spacing: -.4px;
-}
-
-.intro p {
-  max-width: 690px;
-  color: var(--muted);
-  margin: 0;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 26px;
-}
-
-.step {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.step-number {
-  display: grid;
-  place-items: center;
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  background: var(--navy);
-  color: white;
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
-.genres {
-  padding: 18px 0 44px;
-}
-
-.genre-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 20px;
-}
-
-.genre {
-  display: block;
-  padding: 22px;
-  min-height: 175px;
-  border-radius: 9px;
-  border: 1px solid var(--line);
-  transition: transform .2s, box-shadow .2s;
-}
-
-.genre:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 20px rgba(30, 50, 70, .08);
-}
-
-.genre h3 {
-  font-size: 21px;
-  margin: 0 0 8px;
-}
-
-.genre p {
-  margin: 0;
-  font-size: 14px;
-  color: #45515d;
-  line-height: 1.6;
-}
-
-.genre small {
-  display: block;
-  margin-top: 15px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.corporate {
-  background: #eef3f9;
-  border-left: 5px solid var(--blue);
-}
-.corporate h3 { color: var(--blue); }
-
-.crime {
-  background: #f3eef8;
-  border-left: 5px solid var(--purple);
-}
-.crime h3 { color: var(--purple); }
-
-.regular {
-  background: #eaf5f3;
-  border-left: 5px solid var(--teal);
-}
-.regular h3 { color: var(--teal); }
-
-.stories {
-  padding: 10px 0 55px;
-}
-
-.story {
-  display: block;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.story-category {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.story h3 {
-  font-size: 17px;
-  margin: 2px 0;
-}
-
-.story p {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 4px 0 0;
-}
-
-.blue { color: var(--blue); }
-.purple { color: var(--purple); }
-.teal { color: var(--teal); }
-
-.story-placeholder {
-  margin-top: 18px;
-  padding: 24px;
-  border: 1px dashed #cbd3dc;
-  border-radius: 8px;
-  background: var(--background);
-  color: var(--muted);
-  font-size: 14px;
-}
-
-footer {
-  background: var(--background);
-  border-top: 1px solid var(--line);
-  padding: 35px 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-footer p { margin: 8px 0; }
-
-footer strong { color: var(--ink); }
-
-@media (max-width: 700px) {
-  header { padding: 43px 0 30px; }
-  .steps { grid-template-columns: 1fr; gap: 13px; }
-  .genre-grid { grid-template-columns: 1fr; }
-  .genre { min-height: auto; }
-  nav a { padding: 7px 12px; }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--head);font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.logo span{color:var(--brand)}
+.tag{font-family:var(--head);font-weight:500;color:var(--muted);font-size:18px;margin:12px 0 0;max-width:34em}
+.phases{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-family:var(--head);font-weight:700;font-size:15px}
+.phases li{display:flex;align-items:center;gap:8px}
+.phases i{width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:700 15px var(--head);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+main{padding:28px 0 8px}
+.count{font-family:var(--head);color:var(--muted);font-size:15px;margin:0 0 16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 18px;overflow:hidden}
+article[hidden]{display:none}
+summary{list-style:none;cursor:pointer;padding:22px 22px 18px;background-color:var(--card);background-color:color-mix(in srgb,var(--g,var(--card)) 9%,var(--card));background-image:var(--pat,none)}
+summary::-webkit-details-marker{display:none}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:var(--head);font-size:14px;color:var(--muted);font-weight:500}
+.genre{font-weight:700;color:var(--g,var(--brand))}
+.risk{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+.meter{display:inline-flex;gap:3px}
+.meter b{width:16px;height:7px;border-radius:2px;background:var(--line)}
+.meter b.on{background:var(--c)}
+.r-Low{--c:var(--low)}.r-Medium{--c:var(--med)}.r-High{--c:var(--high)}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(22px,4vw,28px);line-height:1.2;margin:10px 0 8px;letter-spacing:-.01em}
+.lede{margin:0;color:var(--muted)}
+.open{display:inline-block;margin-top:12px;font:700 15px var(--head);color:var(--g,var(--brand))}
+details[open] .open::after{content:"Close case file"}
+details:not([open]) .open::after{content:"Open case file"}
+.body{padding:4px 22px 24px;border-top:1px solid var(--line)}
+.phase{display:grid;grid-template-columns:34px 1fr;gap:0 14px;padding-top:20px}
+.phase>i{width:30px;height:30px;border-radius:50%;background:var(--g,var(--brand));color:var(--card);display:grid;place-items:center;font:700 14px var(--head);font-style:normal}
+.phase h3{font:800 17px var(--head);margin:3px 0 8px;color:var(--g,var(--ink))}
+.phase p{margin:0 0 8px}
+.phase ul{margin:0;padding-left:20px}
+.phase li{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border-left:4px solid var(--c);padding:2px 0 2px 14px}
+.col h4{margin:0 0 6px;font:800 15px var(--head);color:var(--c)}
+.do{--c:var(--do)}.avoid{--c:var(--avoid)}
+.col ul{padding-left:18px}
+.src{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:500 14px var(--head);color:var(--muted)}
+.src ul{margin:6px 0 0;padding-left:18px}
+.src a{color:var(--g,var(--brand));font-weight:700}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--muted)}
+footer{padding:28px 0 56px;font:500 14px/1.6 var(--head);color:var(--muted)}
+footer strong{color:var(--ink)}
+.story p{margin:0 0 14px}
+.risklist{list-style:none;padding:0!important}
+.risklist li{margin-bottom:12px}
+.risklist strong{font-family:var(--head)}
+article[data-g]{border-left:6px solid var(--g)}
+article[data-g="Corporate"],.tile[data-g="Corporate"],.latest a[data-g="Corporate"]{--g:var(--corp);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='rgba(31,95,168,.16)'/%3E%3C/svg%3E")}
+article[data-g="Crime"],.tile[data-g="Crime"],.latest a[data-g="Crime"]{--g:var(--crime);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M0 14L14 0' stroke='rgba(109,63,163,.18)' stroke-width='2'/%3E%3C/svg%3E")}
+article[data-g="Life"],.tile[data-g="Life"],.latest a[data-g="Life"]{--g:var(--life);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='4' cy='4' r='1.7' fill='rgba(11,122,117,.24)'/%3E%3C/svg%3E")}
+.filters button[data-g]:not([data-g="All"])::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gc);margin-right:8px}
+.filters button[data-g="Corporate"]{--gc:var(--corp)}.filters button[data-g="Crime"]{--gc:var(--crime)}.filters button[data-g="Life"]{--gc:var(--life)}
+.filters button[aria-pressed="true"][data-g]:not([data-g="All"]){background:var(--gc);border-color:var(--gc);color:var(--bg)}
+.filters button[aria-pressed="true"]:not([data-g="All"])::before{background:var(--bg)}
+.hh{font:800 22px var(--head);margin:28px 0 10px;letter-spacing:-.01em}
+.hh:first-child{margin-top:4px}
+.intro{margin:0 0 6px;max-width:36em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{display:block;text-decoration:none;color:var(--ink);padding:20px;border:1px solid var(--line);border-left:6px solid var(--g);border-radius:10px;background-color:var(--card);background-color:color-mix(in srgb,var(--g) 9%,var(--card));background-image:var(--pat)}
+.tile b{display:block;font:800 22px var(--head);color:var(--g);margin-bottom:6px}
+.tile span{display:block;font-size:16px;line-height:1.5;margin-bottom:10px}
+.tile em{font:700 14px var(--head);font-style:normal;color:var(--muted)}
+.tile:hover{border-color:var(--g)}
+.latest{list-style:none;margin:0;padding:0}
+.latest li{border-bottom:1px solid var(--line)}
+.latest a{display:block;padding:12px 0;text-decoration:none;color:var(--ink);font:700 17px var(--head)}
+.latest a:hover{color:var(--g)}
+.latest small{display:block;font:500 14px var(--head);color:var(--g);margin-bottom:2px}
+.cform{max-width:560px}
+.cform label{display:block;font:700 15px var(--head);margin:16px 0 6px}
+.cform input,.cform select,.cform textarea{width:100%;font:17px var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.cform button{margin-top:20px;font:700 16px var(--head);color:var(--bg);background:var(--brand);border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
+.cform .fine{font:500 14px var(--head);color:var(--muted);margin:14px 0 0}
+.cform .fine a{color:var(--brand);font-weight:700}
+.cform input:focus-visible,.cform select:focus-visible,.cform textarea:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+body.is-home{--bg:#fff}
+@media (prefers-color-scheme:dark){body.is-home{--bg:#10161d}}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}body{font-size:17px}.cols{grid-template-columns:1fr}.phase{grid-template-columns:30px 1fr;gap:0 10px}}
 </style>
 </head>
-
 <body>
+<header><div class="wrap">
+  <h1 class="logo">Risk Advisory <span>Check</span></h1>
+  <p class="tag">One real story from the news each day, the risks hiding inside it, and what to do about them.</p>
+</div></header>
 
-<header>
-  <div class="container">
-    <div class="brand">Risk Advisory <span>Check</span></div>
-    <p class="tagline">
-      One real story from the news each day, the risks hiding
-      inside it, and what to do about them.
-    </p>
-  </div>
-</header>
+<div class="bar"><div class="wrap">
+  <nav class="filters" id="filters" aria-label="Sections">
+    <button type="button" data-g="All" data-k="home" aria-pressed="true">Home</button>
+    <button type="button" data-g="Corporate" data-k="corporate" aria-pressed="false">Corporate</button>
+    <button type="button" data-g="Crime" data-k="crime" aria-pressed="false">Crime</button>
+    <button type="button" data-g="Life" data-k="life" aria-pressed="false">Regular life</button>
+    <button type="button" data-g="All" data-k="contact" aria-pressed="false">Contact</button>
+  </nav>
+</div></div>
 
-<nav>
-  <div class="container nav-inner">
-    <a href="#home" class="active">Home</a>
-    <a href="#corporate">Corporate</a>
-    <a href="#crime">Crime</a>
-    <a href="#regular-life">Regular Life</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+<main><div class="wrap">
+  <section id="home">
+    <h2 class="hh">Learn from real stories in three steps</h2>
+    <p class="intro">Every day we take one story from the news and break it down so you can spot the same risks in your own life or work.</p>
+    <ol class="phases">
+      <li><i>1</i>The story</li><li><i>2</i>The risks</li><li><i>3</i>Do and avoid</li>
+    </ol>
+    <h2 class="hh">Choose a genre</h2>
+    <div class="tiles" id="tiles"></div>
+    <h2 class="hh">Latest stories</h2>
+    <ul class="latest" id="latest"></ul>
+  </section>
+  <section id="posts" hidden>
+  <p class="count" id="count"></p>
+  <div id="feed"></div>
+  <p class="note">The stories above are sample entries to show the format. Replace them with your own daily posts by editing the <code>STORIES</code> list at the bottom of this file. The sample stories are shorter than a real post.</p>
+  </section>
+  <section id="contact" hidden>
+    <h2 class="hh">Contact us</h2>
+    <p class="intro">Suggest a story, report a mistake or ask a question. We read every message. If you spot an error in a story, choose Correction and include the story title.</p>
+    <form id="cform" class="cform">
+      <label for="cn">Your name</label>
+      <input id="cn" name="name" type="text" autocomplete="name" required>
+      <label for="ce">Your email</label>
+      <input id="ce" name="email" type="email" autocomplete="email" required>
+      <label for="ct">Topic</label>
+      <select id="ct" name="topic"><option>Story suggestion</option><option>Correction</option><option>General question</option></select>
+      <label for="cm">Message</label>
+      <textarea id="cm" name="message" rows="6" required></textarea>
+      <button type="submit">Send message</button>
+      <p class="fine">This opens your email app with the message ready to send. You can also write to <a id="cmail" href="#"></a>.</p>
+    </form>
+  </section>
+</div></main>
 
-<main class="container" id="home">
+<footer><div class="wrap">
+  <p><strong>Educational use only.</strong> Risk Advisory Check summarizes publicly reported events to help readers think about risk. It is not professional, legal, financial or security advice. Details in each story are simplified, and individuals are not named. Crime stories cover only cases that ended in a conviction, and appeals may follow. Always check the original source and consult a qualified professional for decisions that matter.</p>
+  <p>&copy; <span id="yr"></span> Risk Advisory Check</p>
+</div></footer>
 
-  <section class="intro">
-    <h2>Learn from real stories in three steps</h2>
-    <p>
-      Every day we take one story from the news and break it down
-      so you can spot the same risks in your own life or work.
-    </p>
+<script>
+/* ===== ADD A NEW DAILY STORY: copy one block, paste it at the TOP of this list, edit the text. =====
+   genre: "Corporate" (compliance, debts, regulatory, fraud) | "Crime" (convictions only) | "Life" (anything in everyday life that can affect anyone)     level: "Low" | "Medium" | "High"
+   story: a list of paragraphs. For about a 9-minute read, aim for about 1,300 words in total.
+   risks: a list of { t: "short title", d: "explanation" }.
+   sources: a list of { name: "Publisher or agency", url: "https://..." }. They are shown beside the risks.
+   Write in your own words and link the original source. */
+const STORIES = [
+  {
+    date: "15 Dec 2026", genre: "Corporate", level: "High",
+    title: "A finance team wires money after a convincing fake email",
+    summary: "An employee paid a large invoice after an email that looked like it came from the chief executive.",
+    story: [
+      "It was a Thursday afternoon at a mid-sized logistics company. Most of the finance team were preparing for month-end, and the chief executive was travelling, which everyone knew because it had been mentioned in the weekly update.",
+      "At 2:40 pm an email arrived for a senior accounts clerk. It looked like it came from the chief executive. It said a supplier deal had been agreed in confidence, that an invoice had to be paid before the end of the day, and that the clerk should not discuss it with anyone until the deal was announced. The tone was brisk and slightly annoyed, exactly how the chief executive wrote when under pressure.",
+      "The sender address had one letter swapped for a similar-looking one. On a phone screen it was almost impossible to spot. The attached invoice looked genuine, with a real company's logo and a believable amount. The clerk wrote back with a question and got a quick answer: please just get it done, I'm about to board a flight.",
+      "The clerk raised the payment and a manager approved it within minutes, because the email chain suggested the chief executive had already agreed. The money left the account at 4:05 pm.",
+      "The following Monday, the real chief executive asked why an overdue supplier had still not been paid. Only then did the team realise the earlier payment had gone to an account controlled by a stranger. The bank tried to recall the funds, but they had already been moved on."
+    ],
+    risks: [
+      {t: "One check was treated as enough", d: "The manager approved on the strength of the email chain, so the same fake message passed through two people."},
+      {t: "Urgency and secrecy were used as tools", d: "Telling staff not to discuss the payment removed the chance that a colleague would say it looked wrong."},
+      {t: "The sender was never verified by another channel", d: "Nobody phoned the chief executive or the supplier using a number they already held."},
+      {t: "Public information helped the attacker", d: "The travel plans and writing style were easy to learn from company updates and social media."}
+    ],
+    dos: ["Confirm any new or changed payment request by phone, using a number you already hold.", "Require two independent approvers above a set amount.", "Run short, regular phishing drills and share results openly."],
+    avoids: ["Acting on urgency alone.", "Replying to the suspicious email to verify it.", "Letting a senior title override the process."],
+    sources: [{name: "Original report (replace this link)", url: "https://example.com/original-article"}]
+  },
+  {
+    date: "14 Dec 2026", genre: "Crime", level: "Medium",
+    title: "A payroll manager is convicted after years of small thefts",
+    summary: "A court found that an employee quietly moved small amounts from company accounts for years.",
+    story: [
+      "A regional company trusted its payroll manager completely. She had worked there for over a decade, ran the payroll system and also prepared the monthly reconciliations.",
+      "Over several years, small amounts were moved to accounts she controlled. Each was too small to stand out, and she was the only person who reviewed the figures.",
+      "The thefts came to light when a new finance director asked an outside accountant to review the books. The court convicted her and ordered repayment, though much of the money was never recovered."
+    ],
+    risks: [
+      {t: "One person controlled the whole process", d: "She ran payroll and checked her own work, so nobody could catch an error or theft."},
+      {t: "Small amounts hide inside routine activity", d: "Regular payments of a similar size looked normal in every report."},
+      {t: "Long trust replaced controls", d: "Her tenure made colleagues less willing to question anything she did."}
+    ],
+    dos: ["Separate the people who process payments from those who check them.", "Rotate duties and require annual leave.", "Commission an independent review of the books on a regular basis."],
+    avoids: ["Relying on trust instead of checks.", "Letting one person approve and reconcile.", "Ignoring small unexplained differences."],
+    sources: [{name: "Court report (replace this link)", url: "https://example.com/original-article"}]
+  },
+  {
+    date: "13 Dec 2026", genre: "Life", level: "Low",
+    title: "A couple loses their wedding deposit when the venue closes",
+    summary: "A couple paid their venue in full months ahead, then found it had shut down.",
+    story: [
+      "A couple booked a popular wedding venue a year in advance. To secure the date, the venue asked for the full fee by bank transfer, and they paid it.",
+      "Three weeks before the wedding, the venue stopped answering calls. The couple visited and found it closed, with the business in liquidation.",
+      "Because they were now unsecured creditors, there was little chance of recovering the money. They held the wedding elsewhere at short notice, with guests travelling further than planned."
+    ],
+    risks: [
+      {t: "Paying in full far in advance", d: "The longer the gap, the more time for the business to fail."},
+      {t: "No protected payment method", d: "A bank transfer gives far fewer routes to a refund than a credit card."},
+      {t: "No cancellation or insurance cover", d: "Nothing was in place to cover a supplier failing."}
+    ],
+    dos: ["Pay a deposit first and the balance close to the date.", "Use a credit card where possible.", "Take out wedding insurance that covers supplier failure."],
+    avoids: ["Transferring the full fee months early.", "Skipping the written contract terms.", "Ignoring warning signs such as slow replies."],
+    sources: [{name: "Original report (replace this link)", url: "https://example.com/original-article"}]
+  }
+];
 
-    <div class="steps">
-      <div class="step">
-        <span class="step-number">1</span>
-        The story
-      </div>
-      <div class="step">
-        <span class="step-number">2</span>
-        The risks
-      </div>
-      <div class="step">
-        <span class="step-number">3</span>
-        Do and avoid
-      </div>
+const LABEL = {Corporate:"Corporate", Crime:"Crime", Life:"Regular life"};
+const feed = document.getElementById("feed");
+const countEl = document.getElementById("count");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const list = a => "<ul>" + a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+const meter = l => { const n = {Low:1,Medium:2,High:3}[l]; return '<span class="meter" aria-hidden="true">' + [1,2,3].map(i => '<b class="' + (i <= n ? "on" : "") + '"></b>').join("") + "</span>"; };
+
+const words = s => [s.story.join(" "), s.risks.map(r => r.t + " " + r.d).join(" "), s.dos.join(" "), s.avoids.join(" ")].join(" ").split(/\s+/).length;
+const mins = s => Math.max(1, Math.round(words(s) / 150));
+
+feed.innerHTML = STORIES.map((s, i) => `
+<article data-g="${esc(s.genre)}" data-i="${i}">
+  <details>
+    <summary>
+      <div class="meta"><span>${esc(s.date)}</span><span class="genre">${esc(LABEL[s.genre] || s.genre)}</span>
+        <span>${mins(s)} min</span>
+        <span class="risk r-${esc(s.level)}">${meter(s.level)}${esc(s.level)} risk</span></div>
+      <h2>${esc(s.title)}</h2>
+      <p class="lede">${esc(s.summary)}</p>
+      <span class="open"></span>
+    </summary>
+    <div class="body">
+      <div class="phase"><i>1</i><div class="story"><h3>The story</h3>${s.story.map(p => "<p>" + esc(p) + "</p>").join("")}</div></div>
+      <div class="phase"><i>2</i><div><h3>The risks found</h3><ul class="risklist">${s.risks.map(r => "<li><strong>" + esc(r.t) + ".</strong> " + esc(r.d) + "</li>").join("")}</ul><div class="src">Where these risks were reported:<ul>${s.sources.map(x => '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.name) + "</a></li>").join("")}</ul></div></div></div>
+      <div class="phase"><i>3</i><div><h3>What to do and avoid</h3>
+        <div class="cols">
+          <div class="col do"><h4>Do</h4>${list(s.dos)}</div>
+          <div class="col avoid"><h4>Avoid</h4>${list(s.avoids)}</div>
+        </div></div></div>
     </div>
-  </section>
+  </details>
+</article>`).join("");
 
-  <section class="genres">
-    <h2>Choose a genre</h2>
-
-    <div class="genre-grid">
-
-      <a href="#corporate" class="genre corporate">
-        <h3>Corporate</h3>
-        <p>
-          Compliance breaches, debts, regulatory action
-          and fraud.
-        </p>
-        <small>Explore corporate risks →</small>
-      </a>
-
-      <a href="#crime" class="genre crime">
-        <h3>Crime</h3>
-        <p>
-          Cases that ended in a conviction, taken from
-          public court reports.
-        </p>
-        <small>Explore crime reports →</small>
-      </a>
-
-      <a href="#regular-life" class="genre regular">
-        <h3>Regular Life</h3>
-        <p>
-          Everyday situations that can affect anyone:
-          money, homes, marriage, school, work, travel and health.
-        </p>
-        <small>Explore everyday risks →</small>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="stories">
-    <h2>Latest stories</h2>
-    <p style="color:var(--muted);font-size:14px;">
-      Real events. Practical lessons. A clearer understanding of risk.
-    </p>
-
-    <div class="story-placeholder">
-      <strong>Our first stories are coming soon.</strong>
-      <p>
-        New reports will be published here, with the original
-        source and a breakdown of the story, risks and lessons.
-      </p>
-    </div>
-  </section>
-
-  <section id="corporate" class="stories">
-    <h2 class="blue">Corporate</h2>
-    <p>Business, financial, compliance and organisational risks.</p>
-  </section>
-
-  <section id="crime" class="stories">
-    <h2 class="purple">Crime</h2>
-    <p>Publicly reported criminal cases resulting in convictions.</p>
-  </section>
-
-  <section id="regular-life" class="stories">
-    <h2 class="teal">Regular Life</h2>
-    <p>Everyday risks, warning signs and practical ways to protect yourself.</p>
-  </section>
-
-  <section id="contact" class="stories">
-    <h2>Contact</h2>
-    <p>
-      For general enquiries, feedback or corrections,
-      please check back for our contact details.
-    </p>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <p>
-      <strong>Educational use only.</strong>
-      Risk Advisory Check summarizes publicly reported events
-      to help readers think about risk. It is not professional,
-      legal, financial or security advice.
-    </p>
-    <p>
-      Details in each story should be checked against the original
-      source. Crime stories cover only cases that ended in a
-      conviction, and appeals may follow.
-    </p>
-    <p>© 2026 Risk Advisory Check</p>
-  </div>
-</footer>
-
+const TABS = {home: "Home", corporate: "Corporate", crime: "Crime", life: "Life", contact: "Contact"};
+const KEY = {Corporate: "corporate", Crime: "crime", Life: "life"};
+const DESC = {Corporate: "Compliance breaches, debts, regulatory action and fraud.", Crime: "Cases that ended in a conviction, taken from public court reports.", Life: "Everyday situations that can affect anyone: money, homes, marriage, school, work, travel and health."};
+const tabBtns = document.querySelectorAll("#filters button");
+const CONTACT_EMAIL = "hello@riskadvisorycheck.online"; /* replace with your real email address */
+const homeEl = document.getElementById("home"), postsEl = document.getElementById("posts"), contactEl = document.getElementById("contact");
+const cm = document.getElementById("cmail"); cm.textContent = CONTACT_EMAIL; cm.href = "mailto:" + CONTACT_EMAIL;
+document.getElementById("cform").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = n => f.elements[n].value.trim();
+  const body = "Name: " + v("name") + "\nEmail: " + v("email") + "\n\n" + v("message");
+  location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Risk Advisory Check: " + v("topic")) + "&body=" + encodeURIComponent(body);
+});
+const total = g => STORIES.filter(s => s.genre === g).length;
+document.getElementById("tiles").innerHTML = Object.keys(KEY).map(g => '<a class="tile" data-g="' + g + '" href="#' + KEY[g] + '"><b>' + LABEL[g] + '</b><span>' + DESC[g] + '</span><em>' + total(g) + (total(g) === 1 ? " story" : " stories") + '</em></a>').join("");
+document.getElementById("latest").innerHTML = STORIES.slice(0, 3).map((s, i) => '<li><a data-g="' + esc(s.genre) + '" data-open="' + i + '" href="#' + (KEY[s.genre] || "home") + '"><small>' + esc(LABEL[s.genre] || s.genre) + " - " + esc(s.date) + "</small>" + esc(s.title) + "</a></li>").join("");
+let pendingOpen;
+document.getElementById("latest").addEventListener("click", e => { const a = e.target.closest("a"); if (a) pendingOpen = a.dataset.open; });
+function show(key){
+  if (!TABS[key]) key = "home";
+  const g = TABS[key]; let n = 0;
+  document.body.classList.toggle("is-home", key === "home" || key === "contact");
+  homeEl.hidden = key !== "home"; contactEl.hidden = key !== "contact"; postsEl.hidden = !KEY[g];
+  document.querySelectorAll("article").forEach(a => {
+    const on = a.dataset.g === g; a.hidden = !on; if (on) n++;
+    a.querySelector("details").open = on && pendingOpen !== undefined && a.dataset.i === pendingOpen;
+  });
+  pendingOpen = undefined;
+  tabBtns.forEach(b => { const on = b.dataset.k === key; b.setAttribute("aria-pressed", String(on)); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  countEl.textContent = n === 0 ? "No stories in this genre yet." : LABEL[g] + " stories: " + n + ". " + DESC[g];
+  window.scrollTo(0, 0);
+}
+tabBtns.forEach(b => b.addEventListener("click", () => { if (location.hash.slice(1) === b.dataset.k) show(b.dataset.k); else location.hash = b.dataset.k; }));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
