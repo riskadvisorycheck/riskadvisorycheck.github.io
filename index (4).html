@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Advisory Check</title>
+<meta name="claude:search" content="A daily news-based risk education website. Each story is broken into three parts: the story, the risks found, and what to do and avoid. Readers browse by genre tabs for Corporate, Crime and Regular life, with a home page and a contact page. Clean, colour-coded case-file look, similar to a case-study blog.">
+
+<meta name="description" content="A daily case file: one real story from the news, the risks hidden inside it, and what to do and avoid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eceff3; --card:#ffffff; --ink:#18212b; --muted:#566271; --line:#d3d9e0;
+  --brand:#34506b;--corp:#1f5fa8;--crime:#6d3fa3;--life:#0b7a75; --low:#2f7d4f; --med:#b8780a; --high:#b4322b;
+  --do:#1f6b45; --avoid:#a02c26;
+  --head:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10161d;--card:#18212b;--ink:#e8edf2;--muted:#9aa7b4;--line:#2c3947;--brand:#8fb3d6;--corp:#6aa7ea;--crime:#b48ae6;--life:#4cc4bc;--low:#5fc088;--med:#e3a73c;--high:#ef7b73;--do:#6fd09b;--avoid:#f0908a}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--head);font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.logo span{color:var(--brand)}
+.tag{font-family:var(--head);font-weight:500;color:var(--muted);font-size:18px;margin:12px 0 0;max-width:34em}
+.phases{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-family:var(--head);font-weight:700;font-size:15px}
+.phases li{display:flex;align-items:center;gap:8px}
+.phases i{width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:700 15px var(--head);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+main{padding:28px 0 8px}
+.count{font-family:var(--head);color:var(--muted);font-size:15px;margin:0 0 16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 18px;overflow:hidden}
+article[hidden]{display:none}
+summary{list-style:none;cursor:pointer;padding:22px 22px 18px;background-color:var(--card);background-color:color-mix(in srgb,var(--g,var(--card)) 9%,var(--card));background-image:var(--pat,none)}
+summary::-webkit-details-marker{display:none}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:var(--head);font-size:14px;color:var(--muted);font-weight:500}
+.genre{font-weight:700;color:var(--g,var(--brand))}
+.risk{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--c)}
+.meter{display:inline-flex;gap:3px}
+.meter b{width:16px;height:7px;border-radius:2px;background:var(--line)}
+.meter b.on{background:var(--c)}
+.r-Low{--c:var(--low)}.r-Medium{--c:var(--med)}.r-High{--c:var(--high)}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(22px,4vw,28px);line-height:1.2;margin:10px 0 8px;letter-spacing:-.01em}
+.lede{margin:0;color:var(--muted)}
+.open{display:inline-block;margin-top:12px;font:700 15px var(--head);color:var(--g,var(--brand))}
+details[open] .open::after{content:"Close case file"}
+details:not([open]) .open::after{content:"Open case file"}
+.body{padding:4px 22px 24px;border-top:1px solid var(--line)}
+.phase{display:grid;grid-template-columns:34px 1fr;gap:0 14px;padding-top:20px}
+.phase>i{width:30px;height:30px;border-radius:50%;background:var(--g,var(--brand));color:var(--card);display:grid;place-items:center;font:700 14px var(--head);font-style:normal}
+.phase h3{font:800 17px var(--head);margin:3px 0 8px;color:var(--g,var(--ink))}
+.phase p{margin:0 0 8px}
+.phase ul{margin:0;padding-left:20px}
+.phase li{margin-bottom:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border-left:4px solid var(--c);padding:2px 0 2px 14px}
+.col h4{margin:0 0 6px;font:800 15px var(--head);color:var(--c)}
+.do{--c:var(--do)}.avoid{--c:var(--avoid)}
+.col ul{padding-left:18px}
+.src{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:500 14px var(--head);color:var(--muted)}
+.src ul{margin:6px 0 0;padding-left:18px}
+.src a{color:var(--g,var(--brand));font-weight:700}
+.note{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--muted)}
+footer{padding:28px 0 56px;font:500 14px/1.6 var(--head);color:var(--muted)}
+footer strong{color:var(--ink)}
+.story p{margin:0 0 14px}
+.risklist{list-style:none;padding:0!important}
+.risklist li{margin-bottom:12px}
+.risklist strong{font-family:var(--head)}
+article[data-g]{border-left:6px solid var(--g)}
+article[data-g="Corporate"],.tile[data-g="Corporate"],.latest a[data-g="Corporate"]{--g:var(--corp);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='rgba(31,95,168,.16)'/%3E%3C/svg%3E")}
+article[data-g="Crime"],.tile[data-g="Crime"],.latest a[data-g="Crime"]{--g:var(--crime);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M0 14L14 0' stroke='rgba(109,63,163,.18)' stroke-width='2'/%3E%3C/svg%3E")}
+article[data-g="Life"],.tile[data-g="Life"],.latest a[data-g="Life"]{--g:var(--life);--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='4' cy='4' r='1.7' fill='rgba(11,122,117,.24)'/%3E%3C/svg%3E")}
+.filters button[data-g]:not([data-g="All"])::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gc);margin-right:8px}
+.filters button[data-g="Corporate"]{--gc:var(--corp)}.filters button[data-g="Crime"]{--gc:var(--crime)}.filters button[data-g="Life"]{--gc:var(--life)}
+.filters button[aria-pressed="true"][data-g]:not([data-g="All"]){background:var(--gc);border-color:var(--gc);color:var(--bg)}
+.filters button[aria-pressed="true"]:not([data-g="All"])::before{background:var(--bg)}
+.hh{font:800 22px var(--head);margin:28px 0 10px;letter-spacing:-.01em}
+.hh:first-child{margin-top:4px}
+.intro{margin:0 0 6px;max-width:36em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{display:block;text-decoration:none;color:var(--ink);padding:20px;border:1px solid var(--line);border-left:6px solid var(--g);border-radius:10px;background-color:var(--card);background-color:color-mix(in srgb,var(--g) 9%,var(--card));background-image:var(--pat)}
+.tile b{display:block;font:800 22px var(--head);color:var(--g);margin-bottom:6px}
+.tile span{display:block;font-size:16px;line-height:1.5;margin-bottom:10px}
+.tile em{font:700 14px var(--head);font-style:normal;color:var(--muted)}
+.tile:hover{border-color:var(--g)}
+.latest{list-style:none;margin:0;padding:0}
+.latest li{border-bottom:1px solid var(--line)}
+.latest a{display:block;padding:12px 0;text-decoration:none;color:var(--ink);font:700 17px var(--head)}
+.latest a:hover{color:var(--g)}
+.latest small{display:block;font:500 14px var(--head);color:var(--g);margin-bottom:2px}
+.cform{max-width:560px}
+.cform label{display:block;font:700 15px var(--head);margin:16px 0 6px}
+.cform input,.cform select,.cform textarea{width:100%;font:17px var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.cform button{margin-top:20px;font:700 16px var(--head);color:var(--bg);background:var(--brand);border:0;border-radius:999px;padding:12px 26px;cursor:pointer}
+.cform .fine{font:500 14px var(--head);color:var(--muted);margin:14px 0 0}
+.cform .fine a{color:var(--brand);font-weight:700}
+.cform input:focus-visible,.cform select:focus-visible,.cform textarea:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+body.is-home{--bg:#fff}
+@media (prefers-color-scheme:dark){body.is-home{--bg:#10161d}}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}body{font-size:17px}.cols{grid-template-columns:1fr}.phase{grid-template-columns:30px 1fr;gap:0 10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 class="logo">Risk Advisory <span>Check</span></h1>
+  <p class="tag">One real story from the news each day, the risks hiding inside it, and what to do about them.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <nav class="filters" id="filters" aria-label="Sections">
+    <button type="button" data-g="All" data-k="home" aria-pressed="true">Home</button>
+    <button type="button" data-g="Corporate" data-k="corporate" aria-pressed="false">Corporate</button>
+    <button type="button" data-g="Crime" data-k="crime" aria-pressed="false">Crime</button>
+    <button type="button" data-g="Life" data-k="life" aria-pressed="false">Regular life</button>
+    <button type="button" data-g="All" data-k="contact" aria-pressed="false">Contact</button>
+  </nav>
+</div></div>
+
+<main><div class="wrap">
+  <section id="home">
+    <h2 class="hh">Learn from real stories in three steps</h2>
+    <p class="intro">Every day we take one story from the news and break it down so you can spot the same risks in your own life or work.</p>
+    <ol class="phases">
+      <li><i>1</i>The story</li><li><i>2</i>The risks</li><li><i>3</i>Do and avoid</li>
+    </ol>
+    <h2 class="hh">Choose a genre</h2>
+    <div class="tiles" id="tiles"></div>
+    <h2 class="hh">Latest stories</h2>
+    <ul class="latest" id="latest"></ul>
+  </section>
+  <section id="posts" hidden>
+  <p class="count" id="count"></p>
+  <div id="feed"></div>
+  </section>
+  <section id="contact" hidden>
+    <h2 class="hh">Contact us</h2>
+    <p class="intro">Suggest a story, report a mistake or ask a question. We read every message. If you spot an error in a story, choose Correction and include the story title.</p>
+    <form id="cform" class="cform">
+      <label for="cn">Your name</label>
+      <input id="cn" name="name" type="text" autocomplete="name" required>
+      <label for="ce">Your email</label>
+      <input id="ce" name="email" type="email" autocomplete="email" required>
+      <label for="ct">Topic</label>
+      <select id="ct" name="topic"><option>Story suggestion</option><option>Correction</option><option>General question</option></select>
+      <label for="cm">Message</label>
+      <textarea id="cm" name="message" rows="6" required></textarea>
+      <button type="submit">Send message</button>
+      <p class="fine">This opens your email app with the message ready to send. You can also write to <a id="cmail" href="#"></a>.</p>
+    </form>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <p><strong>Educational use only.</strong> Risk Advisory Check summarizes publicly reported events to help readers think about risk. It is not professional, legal, financial or security advice. Details in each story are simplified, and individuals are not named. Crime stories cover only cases that ended in a conviction, and appeals may follow. Always check the original source and consult a qualified professional for decisions that matter.</p>
+  <p>&copy; <span id="yr"></span> Risk Advisory Check</p>
+</div></footer>
+
+<script>
+/* ===== ADD A NEW DAILY STORY: copy one block, paste it at the TOP of this list, edit the text. =====
+   genre: "Corporate" (compliance, debts, regulatory, fraud) | "Crime" (convictions only) | "Life" (anything in everyday life that can affect anyone)     level: "Low" | "Medium" | "High"
+   story: a list of paragraphs. For about a 9-minute read, aim for about 1,300 words in total.
+   risks: a list of { t: "short title", d: "explanation" }.
+   sources: a list of { name: "Publisher or agency", url: "https://..." }. They are shown beside the risks.
+   Write in your own words and link the original source. */
+const STORIES = [
+  {
+    date: "11 Dec 2026", genre: "Crime", level: "High",
+    title: "Four more people sentenced over a $250 million child-nutrition fraud",
+    summary: "Prosecutors say made-up meal counts and sham invoices were used to claim millions meant to feed children.",
+    story: [
+      "On 11 December 2026, US prosecutors in Minnesota announced that four more defendants had been sentenced for their part in a $250 million fraud on a federally funded child nutrition programme during the COVID-19 pandemic. All four had pleaded guilty to wire fraud. Their prison terms total 143 months, and they were ordered to pay about $10.2 million in restitution.",
+      "Prosecutors said the scheme ran through meal sites that were enrolled under a sponsoring organisation. Each site claimed payment for the children it said it fed, and the claims were far beyond what the sites could realistically have served. One site claimed over 1,000 children a day within days of being enrolled, and later claimed over 2,500 a day. Another claimed at times to serve more than 5,400 meals a day.",
+      "To support the claims, the defendants submitted made-up attendance lists, including fictional children, and invoices from a food vendor that prosecutors described as a sham company. The vendor claimed to have supplied 4.8 million meals and received about $10.1 million, while spending only about $475,000 on food. Another site received more than $1.5 million while spending about $92,000 on food.",
+      "According to the release, the state education department had questioned one site's application, because meal sites already operated at both of its addresses. Prosecutors said the sponsoring organisation's leader falsely told the state that several programmes shared the same building but served different children, and the site was then approved.",
+      "The four sentences ranged from 24 to 65 months, with the longest going to the person who ran the vendor company. The four were the 33rd to 37th defendants sentenced in the wider scheme."
+    ],
+    risks: [
+      {t: "Claims were approved on paperwork", d: "Attendance lists and invoices were accepted at face value, even when the numbers were hard to believe."},
+      {t: "Impossible volumes went unchallenged", d: "Sites claimed thousands of children a day almost as soon as they opened."},
+      {t: "Related parties backed each other up", d: "The vendor and the sites were run by family members, so the invoices supported the claims without any outside check."},
+      {t: "The money did not match the food", d: "Reimbursements were many times larger than the amounts actually spent on food."},
+      {t: "One organisation vouched for its own sites", d: "Prosecutors said the sponsor's explanation helped a questioned site get approved."}
+    ],
+    dos: ["Check claims against physical evidence such as inspections, deliveries and food purchase records.", "Flag unusually large or fast-growing numbers for review.", "Look for family or business links between vendors and the sites they supply.", "Compare money received with money actually spent on the service."],
+    avoids: ["Accepting attendance lists and invoices without checking them.", "Letting a sponsor be the only voice vouching for its sites.", "Approving rapid growth without extra scrutiny.", "Dropping a question that has already been raised about an application."],
+    sources: [{name: "IRS Criminal Investigation: press release on the sentencings", url: "https://www.irs.gov/compliance/criminal-investigation/four-defendants-sentenced-to-total-of-143-months-in-prison-and-10-point-2-million-in-restitution-for-roles-in-feeding-our-future-fraud-scheme"}]
+  },
+  {
+    date: "4 Dec 2026", genre: "Life", level: "Medium",
+    title: "Holiday scam reports stay steady, but the money lost keeps growing",
+    summary: "An analysis of US consumer-fraud data shows that the costliest scams are not the ones most shoppers expect.",
+    story: [
+      "Every December, shoppers are warned about fake online stores and delivery texts. An analysis of US Federal Trade Commission (FTC) data, published on 4 December 2026, shows the picture is more complicated than the number of reports suggests.",
+      "The FTC received about 3 million fraud reports in 2025, and consumers reported a record $15.9 billion in losses. Reports held steady at around 2.6 million a year from 2022 to 2024 before rising in 2025, while losses have grown every year since 2022. In the fourth quarter, the number of reports did not surge, but each report tended to involve more money, by as much as 21% in some years.",
+      "Online shopping fraud is the category that clearly rises in the holiday quarter. From 2022 to 2024, fourth-quarter reports of it ran about 7.3% above the rest of the year, as fake retail sites copied real businesses and drew buyers in with low prices. Yet these are not the costliest scams. The median reported loss in the fourth quarter of 2024 was $122 for online shopping fraud, $711 for imposter scams and $8,300 for investment scams. In 2025, investment scams made up $7.9 billion of reported losses, nearly half the total.",
+      "The same day, New York's Department of State issued its own alert. Citing FTC data, it said New York consumers reported more than $64.5 million in losses from online shopping scams and business imposters in 2025, with social media named as the source in almost 30% of those reports. It urged shoppers to watch for AI-generated websites, social media scams and counterfeit products.",
+      "The analysis adds one caution. The FTC's reporting sites were offline from 1 October to 12 November 2025 during the federal government shutdown, so the fourth-quarter 2025 figures cannot be compared with earlier years."
+    ],
+    risks: [
+      {t: "Low prices on unfamiliar sites", d: "Fake stores copy real businesses and use cheap prices to draw buyers in, who then receive nothing or something different."},
+      {t: "Messages that look like delivery notices", d: "Unexpected texts and emails about packages are a common way to collect payment details."},
+      {t: "The costliest scams are not the most common", d: "Investment and imposter scams cost far more per victim than shopping scams."},
+      {t: "Social media as the starting point", d: "Almost 30% of the New York reports named social media as the source of the scam."},
+      {t: "Payments that are hard to get back", d: "Gift cards and similar methods are very difficult to recover once the money is sent."}
+    ],
+    dos: ["Reach a retailer through its official website or app, not through a link in a message or ad.", "Pay by credit card, which usually has stronger fraud protection than debit.", "Read return policies and keep receipts.", "Check your bank and card activity regularly, and report fraud at reportfraud.ftc.gov."],
+    avoids: ["Paying with gift cards or any method you cannot reverse.", "Clicking links in unexpected delivery messages.", "Trusting a price far below normal.", "Relaxing after the holidays, since reports rose in the first quarter in each of the last three years."],
+    sources: [{name: "Hawaii Tribune-Herald: Spokeo analysis of FTC data", url: "https://www.hawaiitribune-herald.com/syndicated/fraud-season-why-holiday-scam-reports-stay-steady-while-financial-losses-climb"}, {name: "New York Department of State: consumer alert, 4 December 2026", url: "https://dos.ny.gov/node/93301"}]
+  },
+  {
+    date: "13 Oct 2026", genre: "Corporate", level: "High",
+    title: "A major US bank is fined more than $1.2 billion over anti-money laundering failures",
+    summary: "Regulators said Bank of America failed to report billions in suspicious transactions and put revenue ahead of compliance.",
+    story: [
+      "On 13 October 2026, the US Treasury Department announced more than $1.2 billion in penalties against Bank of America, the country's second-largest bank, for failing to meet anti-money laundering and sanctions rules. Treasury said it was the third-largest penalty in its history.",
+      "The action combined several penalties. They included $750 million from the Office of the Comptroller of the Currency, the largest in that agency's history, and an $11.6 million settlement with Treasury's sanctions office over apparent violations of programmes covering Iran, Russia, narcotics and terrorism.",
+      "According to Treasury, the bank failed to report on time more than $5 billion in suspicious transactions, and over $1 billion of that involved national security and other priority risks. These included Chinese money laundering networks and illicit finance along the southwest border. Treasury said the bank admitted it willfully violated the Bank Secrecy Act.",
+      "Treasury's findings describe how it happened. As problems emerged, the bank put revenue first and limited the resources given to compliance. It leaned on law enforcement inquiries and requests from other banks to spot suspicious activity, instead of its own automated controls, which Treasury said effectively outsourced much of its detection duty. Suspicious activity sat uninvestigated for long periods, so reports reached investigators late and were of limited use. Treasury also said the bank did not act meaningfully even when its own testing showed serious problems, and that the staff running its programme lacked enough skill and expertise.",
+      "The bank said it takes financial crime compliance seriously, that the penalties stem from a 2024 regulator consent order and the Treasury investigation, and that it has invested billions of dollars and thousands of staff in fighting financial crime. It said it would record a $1.2 billion charge in its quarterly results."
+    ],
+    risks: [
+      {t: "Compliance was squeezed to protect revenue", d: "Treasury said the bank put revenue first and limited compliance resources as problems grew."},
+      {t: "Detection was outsourced to others", d: "Relying on police inquiries and other banks' requests meant the bank was not finding suspicious activity itself."},
+      {t: "Alerts sat uninvestigated", d: "Suspicious activity built up for long periods, so reports reached investigators late."},
+      {t: "Warning signs from testing were not acted on", d: "Testing showed serious problems, yet regulators said no meaningful action followed."},
+      {t: "Customer checks had gaps", d: "Due diligence did not account for customers who relied on payments from unknown third parties."},
+      {t: "Skills did not match the size of the task", d: "Treasury said the staff running the anti-money laundering programme lacked enough expertise."}
+    ],
+    dos: ["Fund compliance in line with the size and risk of the business, not only with revenue.", "Fix problems found in testing and audits against firm deadlines, and report progress to the board.", "Test your own detection systems instead of relying on outside requests to flag problems.", "Check that compliance staff have the skills the role demands."],
+    avoids: ["Treating compliance as a cost to be trimmed.", "Letting backlogs of alerts grow unreviewed.", "Leaving known problems open after a regulator has warned you.", "Overlooking how customers really move money."],
+    sources: [{name: "U.S. Department of the Treasury: press release, 13 October 2026", url: "https://home.treasury.gov/news/press-releases/sb0657"}, {name: "FinCEN: $1.2 billion penalty announcement", url: "https://fincen.gov/news/news-releases/fincen-assesses-12-billion-penalty-against-bank-america"}, {name: "Associated Press, via ABC 10News", url: "https://www.10news.com/us-news/crime/us-treasury-fines-bank-of-america-1-2-billion-over-compliance-failures"}]
+  },
+  {
+    date: "14 Dec 2026", genre: "Life", level: "Medium",
+    title: "Fake remote jobs use fake checks to drain job seekers' accounts",
+    summary: "The FTC warns that fake employers send real-looking checks, then leave the victim to repay the bank.",
+    story: [
+      "On 14 December 2026, the US Federal Trade Commission issued a consumer alert about fake work-from-home job offers aimed at people looking for extra money during the holidays.",
+      "The scams often start with an unexpected text, email or message on an app such as WhatsApp or Telegram. Someone claiming to be a recruiter offers a remote job, such as data entry or shipping packages, with good pay and flexible hours.",
+      "According to the FTC, the fake employer then sends a check to buy office equipment or supplies. The worker is told to deposit it, send part of the money to a named vendor and keep the rest. The check is fake. Even if the money appears in the account, the check can bounce later, leaving the worker to repay the bank while the scammer keeps what was sent.",
+      "Denver television station Denver7, which reported on the alert, pointed to a local mother who accepted a remote job promising $4,300 a month and found it was a package-reshipping scam, with no pay to come.",
+      "The FTC lists three red flags: unexpected job offers with unusually high pay, requests to send money onward from a check, and employers you cannot verify. It suggests searching a company's name with words such as scam, complaint or review, and talking to someone you trust before accepting."
+    ],
+    risks: [
+      {t: "Offers you never applied for", d: "Scam recruiters contact people by text, email or messaging apps."},
+      {t: "Money that looks real but is not", d: "A deposited check can show in the account and bounce later, so the victim owes the bank."},
+      {t: "Easy tasks with high pay", d: "Data entry or package handling with flexible hours is a common lure."},
+      {t: "Employers you cannot check", d: "Scammers have impersonated real companies, so a familiar name proves nothing."}
+    ],
+    dos: ["Research an employer independently before accepting, searching its name with words like scam or complaint.", "Talk to someone you trust before accepting an unexpected offer.", "Report suspected job scams at ReportFraud.ftc.gov."],
+    avoids: ["Sending money onward from a check you were given.", "Sharing sensitive personal details before the employer is verified.", "Trusting a payment just because it shows in your account."],
+    sources: [{name: "Denver7: FTC warns of work-from-home job scams", url: "https://www.denver7.com/news/investigations/ftc-warns-of-work-from-home-job-scams-targeting-holiday-job-seekers"}]
+  },
+  {
+    date: "7 Dec 2026", genre: "Corporate", level: "High",
+    title: "Regulators allege a whiskey company's founders inflated sales to raise $136 million",
+    summary: "The SEC and federal prosecutors say reported revenue was more than double what sales records showed. The charges against the founders are allegations and have not been proven.",
+    story: [
+      "On 7 December 2026, the US Securities and Exchange Commission charged the co-founders, a former chief financial officer and a Tennessee whiskey company with fraud. It alleges they raised more than $136 million from at least 65 investors by overstating sales. Federal prosecutors in New York brought parallel criminal charges. The charges against the founders have not been proven.",
+      "The SEC says the company told investors it earned about $275.7 million in revenue from 2019 to 2024, while sales records showed about $131.4 million. It alleges revenue was inflated by counting orders that had not shipped, counting whiskey in state-run warehouses before it was sold, and pulling sales into earlier periods.",
+      "It also alleges short-term loans were treated as barrel sales, and that a $37.8 million barrel sale to a buyer that did not exist was invented, with about $23 million of it reported as revenue.",
+      "According to the complaint, the finance chief warned repeatedly that the methods broke accounting rules but was overridden, and by mid-2023 entirely fictitious sales with no invoices or orders were being added. The SEC also alleges the co-founders took investor money for personal use.",
+      "Court filings say the former finance chief pleaded guilty on 30 November 2026 and is cooperating with the government. The founders were indicted in early December and have been arrested."
+    ],
+    risks: [
+      {t: "Pressure to hit aggressive targets", d: "The SEC says the scheme aimed to meet aggressive forecasts set by the company's leader."},
+      {t: "The finance chief was overruled", d: "The complaint says warnings about accounting rules were overridden."},
+      {t: "Revenue booked too early", d: "Unshipped orders and goods still in warehouses were allegedly counted as sales."},
+      {t: "Loans disguised as sales", d: "Short-term loans were allegedly reported as barrel sales."},
+      {t: "Investors saw only company figures", d: "Sales records held by an outside provider showed far less than investors were told."}
+    ],
+    dos: ["Compare reported revenue with independent records such as bank statements, tax filings and third-party sales data.", "Protect the finance team's ability to refuse and escalate to the board or auditors.", "Give unusually fast growth extra scrutiny before investing.", "Ask how revenue is recognised and whether outside parties confirm it."],
+    avoids: ["Relying on a company's own statements alone.", "Overruling accounting advice to hit a target.", "Counting sales before they are completed.", "Assuming a popular brand proves financial strength."],
+    sources: [{name: "U.S. Securities and Exchange Commission: litigation release 26712", url: "https://sec.gov/enforcement-litigation/litigation-releases/lr-26712"}, {name: "InvestmentNews: SEC sues founders over alleged $136M investor fraud", url: "https://www.investmentnews.com/regulation-legal-compliance/sec-sues-uncle-nearest-founders-over-alleged-136m-investor-fraud/269368"}, {name: "Investment Executive: founders charged with defrauding investors", url: "https://www.investmentexecutive.com/news/regulation/founders-charged-with-defrauding-investors/"}]
+  },
+  {
+    date: "7 Dec 2026", genre: "Crime", level: "Medium",
+    title: "A pandemic-relief fraudster is sentenced, and the lies reached veterans' benefits too",
+    summary: "A Honolulu man was sentenced to two years after fake business paperwork won him nearly $750,000 in relief loans.",
+    story: [
+      "On 7 December 2026, a federal court in Hawaii sentenced a Honolulu man to 24 months in prison, followed by five years of supervised release, and ordered him to pay $778,858.04 in restitution. He had pleaded guilty to wire fraud and to making a false statement to a federal agency.",
+      "According to court documents, between March and June 2020 he created or revived several shell businesses and fabricated IRS forms, payroll records and bank statements to claim eligibility for federal disaster relief. He obtained $747,802 in Paycheck Protection Program and Economic Injury Disaster Loan money, moved it through several bank accounts and used it for personal benefit.",
+      "He then lied to the Department of Veterans Affairs, falsely claiming to be a military veteran who had served in a combat zone and been a prisoner of war, to qualify for a veteran's pension and other benefits. He also gave false testimony under oath to the Social Security Administration, which led to at least $12,471 in improper disability payments.",
+      "The case was investigated by IRS Criminal Investigation and the inspectors general of the Small Business Administration, Veterans Affairs and Social Security, together with the FDIC."
+    ],
+    risks: [
+      {t: "Paperwork that can be forged", d: "Applications relied on documents such as tax forms, payroll records and bank statements."},
+      {t: "Shell companies look real on paper", d: "The man created or revived businesses just to qualify."},
+      {t: "Money moved through several accounts", d: "Transfers between accounts made the funds harder to trace."},
+      {t: "One lie led to others", d: "The same person made false claims to other agencies, so fraud can spread across programmes."}
+    ],
+    dos: ["Verify business documents directly with the issuing agency or bank.", "Look closely at newly created or revived companies applying for large sums.", "Share findings between agencies so repeat claims can be spotted."],
+    avoids: ["Accepting copies of tax forms and bank statements without checking them.", "Treating each programme in isolation.", "Taking claims of service or status at face value."],
+    sources: [{name: "IRS Criminal Investigation: press release on the sentencing", url: "https://www.irs.gov/compliance/criminal-investigation/honolulu-man-sentenced-to-24-months-in-federal-prison-for-covid-relief-and-veterans-affairs-fraud-scheme"}]
+  },
+  {
+    date: "3 Dec 2026", genre: "Crime", level: "Medium",
+    title: "A mail-theft scheme turned stolen checks into $1.3 million in counterfeits",
+    summary: "One man was sentenced to three years in prison for a scheme that used the identities of at least 211 victims.",
+    story: [
+      "On 3 December 2026, a federal judge in California sentenced a man to three years in prison for his role in a mail-theft and counterfeit-check scheme. He had pleaded guilty in April 2026 to conspiracy to commit bank fraud.",
+      "According to court documents, from as early as 2019 until April 2025, he and his co-defendants stole mail from US Postal Service collection boxes using 'fishing' devices, to obtain identification documents and business checks.",
+      "The group used the stolen checks to make counterfeit ones, and used stolen identities to hide who was cashing them. The checks were cashed at banks in several California counties and in Utah and Nevada. In total, the conspirators used the identities of at least 211 victims to cash more than $1.3 million in counterfeit checks.",
+      "Charges are still pending against four co-defendants, who have pleaded not guilty and are presumed innocent."
+    ],
+    risks: [
+      {t: "Checks sitting in mailboxes", d: "Items in collection boxes can be fished out by thieves."},
+      {t: "Stolen identity documents", d: "ID taken from mail was used to cash counterfeit checks."},
+      {t: "Cashing spread across many banks", d: "Checks were cashed in three states, which can make patterns harder to spot."}
+    ],
+    dos: ["Hand checks and sensitive mail to a postal worker or post office counter where you can.", "Use online bill payment or electronic transfers for regular payments.", "Check bank statements often and report altered or unfamiliar checks quickly."],
+    avoids: ["Leaving checks or ID documents in a collection box.", "Ignoring a bank alert about a check you did not write.", "Mailing identity documents when you can avoid it."],
+    sources: [{name: "U.S. Attorney's Office, Eastern District of California: press release", url: "https://justice.gov/usao-edca/pr/manager-fraud-scheme-sentenced-3-years-prison-stealing-checks-mailboxes-across"}]
+  },
+  {
+    date: "19 Nov 2026", genre: "Corporate", level: "Medium",
+    title: "A mortgage giant pays $6.75 million over cybersecurity and reporting failures",
+    summary: "New York's financial regulator said the company reported incidents late and lacked key access controls.",
+    story: [
+      "On 19 November 2026, the New York State Department of Financial Services (DFS) announced that Rocket Mortgage and Mr. Cooper, a mortgage servicer Rocket acquired while the investigations were under way, would pay $2 million and $4.75 million, a total of $6.75 million, for violating the state's cybersecurity regulation.",
+      "The rule requires regulated companies to tell DFS about a cybersecurity incident as soon as possible, and no later than 72 hours after deciding one has occurred. DFS said Rocket Mortgage failed to do so on seven occasions, in some cases more than a year after discovery, and that in six instances it notified DFS only after DFS found the incidents in an examination.",
+      "DFS also said Rocket Mortgage had not put in place multi-factor authentication or an equally secure control, and had no policies for the periodic secure disposal of customer information.",
+      "For Mr. Cooper, DFS said a November 2023 incident saw attackers steal large amounts of private customer data. They impersonated employees on phone calls to get temporary passwords from the IT help desk, then used them to enter its systems. DFS also found the company had not completed a full cybersecurity risk assessment for almost four years. As part of the settlements, the company must strengthen its controls."
+    ],
+    risks: [
+      {t: "Late incident reporting", d: "DFS said late reports hinder its ability to assess risk and coordinate a response."},
+      {t: "No multi-factor authentication", d: "Passwords alone were not enough to protect access to systems."},
+      {t: "A help desk that could be talked into resets", d: "Attackers posing as staff got temporary passwords by phone."},
+      {t: "Risk assessment left undone", d: "A full assessment was missing for almost four years."},
+      {t: "Old customer data not disposed of", d: "There were no policies for the periodic secure disposal of customer information."}
+    ],
+    dos: ["Report cyber incidents to regulators within the required deadline, even while the investigation continues.", "Require multi-factor authentication for systems that hold customer data.", "Verify a caller's identity through a second channel before resetting any password.", "Complete and update cybersecurity risk assessments on a regular schedule."],
+    avoids: ["Waiting for a regulator to find an incident first.", "Relying on passwords alone.", "Keeping customer data longer than needed.", "Leaving risk assessments undone for years."],
+    sources: [{name: "New York State Department of Financial Services: press release", url: "https://dfs.ny.gov/PR20261119"}, {name: "Insurance Journal: New York fines Rocket Mortgage and Mr. Cooper", url: "https://amp.insurancejournal.com/news/east/2026/11/25/893697.htm"}, {name: "Hunton Andrews Kurth: analysis of the consent orders", url: "https://www.hunton.com/privacy-and-cybersecurity-law-blog/nydfs-announces-6-75-million-in-cybersecurity-settlements-with-rocket-mortgage-and-mr-cooper"}]
+  },
+  {
+    date: "4 Mar 2026", genre: "Life", level: "Medium",
+    title: "Hundreds of couples lose deposits when a wedding photo company shuts down",
+    summary: "A sudden closure left couples in more than 10 states without photographers or refunds.",
+    story: [
+      "In early 2026, couples across the US learned that a California-based wedding photography and video company had gone out of business. One bride in Massachusetts said she had paid a deposit of more than $3,000 and, as her wedding approached, was told the company had closed.",
+      "According to Boston.com, the company's creditor list included 478 couples from more than 10 states, over 100 of them in Massachusetts, along with photographers and videographers who were owed thousands of dollars. Contract photographers told Boston 25 News they had turned down other work to keep 2026 dates open.",
+      "The Massachusetts Attorney General's Office said it had received 10 consumer complaints about the company between May 2020 and March 2026. Some couples married the previous autumn also said they never received their edited wedding videos.",
+      "In September 2026, a Better Business Bureau spokesperson advised couples not to pay everything up front, to research vendors through more than one source, to ask for references and to get the payment schedule, cancellation policy and what happens if a vendor cannot deliver in writing. He also recommended insurance."
+    ],
+    risks: [
+      {t: "Large deposits paid long in advance", d: "The longer the gap, the more time for a business to fail."},
+      {t: "Few visible warning signs", d: "One bride said she saw no red flags, though the state had logged complaints."},
+      {t: "Vendors hired sight unseen", d: "The BBB says couples often hire vendors they have never met, sometimes entirely online."},
+      {t: "Work paid for but not delivered", d: "Some couples never received edited videos from earlier weddings."}
+    ],
+    dos: ["Pay a small deposit and the balance close to the date.", "Check several sources and ask for references.", "Get the payment schedule, cancellation policy and what happens if the vendor cannot deliver in writing.", "Consider wedding insurance."],
+    avoids: ["Paying the full fee months ahead.", "Relying on a single review site.", "Booking vendors you cannot verify."],
+    sources: [{name: "Boston.com: wedding photo company's sudden bankruptcy", url: "https://www.boston.com/news/business/2026/03/04/wedding-photo-companys-sudden-bankruptcy-leaves-more-than-100-mass-couples-scrambling/"}, {name: "Boston 25 News: wedding photography company shuts down", url: "https://www.boston25news.com/news/local/wedding-photography-company-shuts-down-leaving-couples-photographers-scrambling/UU7BNOTFNRCAPLWFD32FI2YS7U/?outputType=amp"}, {name: "Hawaii News Now (InvestigateTV): protecting your budget from wedding vendor problems", url: "https://www.hawaiinewsnow.com/2026/09/18/how-protect-your-budget-wedding-vendor-problems/"}]
+  }
+];
+const MON = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const when = d => { const p = d.split(" "); return Date.UTC(+p[2], MON[p[1]], +p[0]); };
+STORIES.sort((a, b) => when(b.date) - when(a.date));
+
+const LABEL = {Corporate:"Corporate", Crime:"Crime", Life:"Regular life"};
+const feed = document.getElementById("feed");
+const countEl = document.getElementById("count");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const list = a => "<ul>" + a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+const meter = l => { const n = {Low:1,Medium:2,High:3}[l]; return '<span class="meter" aria-hidden="true">' + [1,2,3].map(i => '<b class="' + (i <= n ? "on" : "") + '"></b>').join("") + "</span>"; };
+
+const words = s => [s.story.join(" "), s.risks.map(r => r.t + " " + r.d).join(" "), s.dos.join(" "), s.avoids.join(" ")].join(" ").split(/\s+/).length;
+const mins = s => Math.max(1, Math.round(words(s) / 150));
+
+feed.innerHTML = STORIES.map((s, i) => `
+<article data-g="${esc(s.genre)}" data-i="${i}">
+  <details>
+    <summary>
+      <div class="meta"><span>${esc(s.date)}</span><span class="genre">${esc(LABEL[s.genre] || s.genre)}</span>
+        <span>${mins(s)} min</span>
+        <span class="risk r-${esc(s.level)}">${meter(s.level)}${esc(s.level)} risk</span></div>
+      <h2>${esc(s.title)}</h2>
+      <p class="lede">${esc(s.summary)}</p>
+      <span class="open"></span>
+    </summary>
+    <div class="body">
+      <div class="phase"><i>1</i><div class="story"><h3>The story</h3>${s.story.map(p => "<p>" + esc(p) + "</p>").join("")}</div></div>
+      <div class="phase"><i>2</i><div><h3>The risks found</h3><ul class="risklist">${s.risks.map(r => "<li><strong>" + esc(r.t) + ".</strong> " + esc(r.d) + "</li>").join("")}</ul><div class="src">Original report source:<ul>${s.sources.map(x => '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.name) + "</a></li>").join("")}</ul></div></div></div>
+      <div class="phase"><i>3</i><div><h3>What to do and avoid</h3>
+        <div class="cols">
+          <div class="col do"><h4>Do</h4>${list(s.dos)}</div>
+          <div class="col avoid"><h4>Avoid</h4>${list(s.avoids)}</div>
+        </div></div></div>
+    </div>
+  </details>
+</article>`).join("");
+
+const TABS = {home: "Home", corporate: "Corporate", crime: "Crime", life: "Life", contact: "Contact"};
+const KEY = {Corporate: "corporate", Crime: "crime", Life: "life"};
+const DESC = {Corporate: "Compliance breaches, debts, regulatory action and fraud.", Crime: "Cases that ended in a conviction, taken from public court reports.", Life: "Everyday situations that can affect anyone: money, homes, marriage, school, work, travel and health."};
+const tabBtns = document.querySelectorAll("#filters button");
+const CONTACT_EMAIL = "hello@riskadvisorycheck.online"; /* replace with your real email address */
+const homeEl = document.getElementById("home"), postsEl = document.getElementById("posts"), contactEl = document.getElementById("contact");
+const cm = document.getElementById("cmail"); cm.textContent = CONTACT_EMAIL; cm.href = "mailto:" + CONTACT_EMAIL;
+document.getElementById("cform").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, v = n => f.elements[n].value.trim();
+  const body = "Name: " + v("name") + "\nEmail: " + v("email") + "\n\n" + v("message");
+  location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Risk Advisory Check: " + v("topic")) + "&body=" + encodeURIComponent(body);
+});
+const total = g => STORIES.filter(s => s.genre === g).length;
+document.getElementById("tiles").innerHTML = Object.keys(KEY).map(g => '<a class="tile" data-g="' + g + '" href="#' + KEY[g] + '"><b>' + LABEL[g] + '</b><span>' + DESC[g] + '</span><em>' + total(g) + (total(g) === 1 ? " story" : " stories") + '</em></a>').join("");
+document.getElementById("latest").innerHTML = STORIES.slice(0, 3).map((s, i) => '<li><a data-g="' + esc(s.genre) + '" data-open="' + i + '" href="#' + (KEY[s.genre] || "home") + '"><small>' + esc(LABEL[s.genre] || s.genre) + " - " + esc(s.date) + "</small>" + esc(s.title) + "</a></li>").join("");
+let pendingOpen;
+document.getElementById("latest").addEventListener("click", e => { const a = e.target.closest("a"); if (a) pendingOpen = a.dataset.open; });
+function show(key){
+  if (!TABS[key]) key = "home";
+  const g = TABS[key]; let n = 0;
+  document.body.classList.toggle("is-home", key === "home" || key === "contact");
+  homeEl.hidden = key !== "home"; contactEl.hidden = key !== "contact"; postsEl.hidden = !KEY[g];
+  document.querySelectorAll("article").forEach(a => {
+    const on = a.dataset.g === g; a.hidden = !on; if (on) n++;
+    a.querySelector("details").open = on && pendingOpen !== undefined && a.dataset.i === pendingOpen;
+  });
+  pendingOpen = undefined;
+  tabBtns.forEach(b => { const on = b.dataset.k === key; b.setAttribute("aria-pressed", String(on)); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  countEl.textContent = n === 0 ? "No stories in this genre yet." : LABEL[g] + " stories: " + n + ". " + DESC[g];
+  window.scrollTo(0, 0);
+}
+tabBtns.forEach(b => b.addEventListener("click", () => { if (location.hash.slice(1) === b.dataset.k) show(b.dataset.k); else location.hash = b.dataset.k; }));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
