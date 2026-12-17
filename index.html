@@ -1,60 +1,398 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Risk Advisory Check</title>
+<meta name="description" content="Risk Advisory Check explores real stories, the risks behind them, and practical ways to prevent similar problems.">
+<title>Risk Advisory Check | Learn from Real Stories</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#f7f9fc}
-header{position:sticky;top:0;background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.logo{font-size:28px;font-weight:700;color:#0b2a4a}
-nav a{text-decoration:none;color:#334155;margin-left:24px;font-weight:600}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:80px 7%;align-items:center;background:linear-gradient(135deg,#eef5ff,#fff)}
-h1{font-size:56px;line-height:1.1;color:#0b2a4a;margin:0 0 20px}
-.lead{font-size:20px;line-height:1.7;color:#475569}
-.btn{display:inline-block;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:700;margin:20px 12px 0 0}
-.primary{background:#0b2a4a;color:#fff}.secondary{border:2px solid #0b2a4a;color:#0b2a4a}
-.mock{background:#fff;border-radius:24px;padding:36px;box-shadow:0 20px 40px rgba(0,0,0,.1)}
-.badge{display:inline-block;background:#e8f0ff;color:#0b2a4a;padding:8px 14px;border-radius:999px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding:20px 7% 80px}
-.card{background:#fff;padding:28px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.section-title{text-align:center;color:#0b2a4a;font-size:38px;margin:70px 0 10px}
-footer{background:#0b2a4a;color:#fff;text-align:center;padding:40px 7%}
-@media(max-width:900px){.hero{grid-template-columns:1fr}nav{display:none}h1{font-size:42px}}
+:root {
+  --navy: #304c68;
+  --blue: #3168a5;
+  --purple: #76509b;
+  --teal: #21847e;
+  --ink: #202b39;
+  --muted: #687482;
+  --line: #e2e6eb;
+  --paper: #ffffff;
+  --background: #f7f8fa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  padding: 65px 0 38px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.15;
+}
+
+.brand span { color: var(--navy); }
+
+.tagline {
+  max-width: 610px;
+  margin: 13px 0 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+nav {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: 8px 17px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+nav a:hover, nav a.active {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+.intro {
+  padding: 48px 0 34px;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  letter-spacing: -.4px;
+}
+
+.intro p {
+  max-width: 690px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.genres {
+  padding: 18px 0 44px;
+}
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.genre {
+  display: block;
+  padding: 22px;
+  min-height: 175px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.genre:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(30, 50, 70, .08);
+}
+
+.genre h3 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.genre p {
+  margin: 0;
+  font-size: 14px;
+  color: #45515d;
+  line-height: 1.6;
+}
+
+.genre small {
+  display: block;
+  margin-top: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.corporate {
+  background: #eef3f9;
+  border-left: 5px solid var(--blue);
+}
+.corporate h3 { color: var(--blue); }
+
+.crime {
+  background: #f3eef8;
+  border-left: 5px solid var(--purple);
+}
+.crime h3 { color: var(--purple); }
+
+.regular {
+  background: #eaf5f3;
+  border-left: 5px solid var(--teal);
+}
+.regular h3 { color: var(--teal); }
+
+.stories {
+  padding: 10px 0 55px;
+}
+
+.story {
+  display: block;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.story-category {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.story h3 {
+  font-size: 17px;
+  margin: 2px 0;
+}
+
+.story p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
+.blue { color: var(--blue); }
+.purple { color: var(--purple); }
+.teal { color: var(--teal); }
+
+.story-placeholder {
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px dashed #cbd3dc;
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  background: var(--background);
+  border-top: 1px solid var(--line);
+  padding: 35px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer p { margin: 8px 0; }
+
+footer strong { color: var(--ink); }
+
+@media (max-width: 700px) {
+  header { padding: 43px 0 30px; }
+  .steps { grid-template-columns: 1fr; gap: 13px; }
+  .genre-grid { grid-template-columns: 1fr; }
+  .genre { min-height: auto; }
+  nav a { padding: 7px 12px; }
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">Risk Advisory Check</div><nav><a href="#">Home</a><a href="#">Learning</a><a href="#">Case Studies</a><a href="#">About</a><a href="#">Contact</a></nav></header>
-<section class="hero">
-<div>
-<div class="badge">AML • Fraud • Compliance • KYC</div>
-<h1>Protect.<br>Learn.<br>Prevent.</h1>
-<p class="lead">Practical AML, Fraud Risk, Compliance and KYC learning through real-world case studies, awareness challenges and professional development.</p>
-<a class="btn primary" href="#">Start Learning</a>
-<a class="btn secondary" href="#">Test Awareness</a>
-</div>
-<div class="mock">
-<h2>Featured Case Study</h2>
-<h3>Money Mule Investigation</h3>
-<p>Can you identify the red flags before reading the expert analysis?</p>
-<hr>
-<p>✔ Scenario-based learning</p>
-<p>✔ Fraud awareness testing</p>
-<p>✔ Practical compliance skills</p>
-</div>
-</section>
-<h2 class="section-title">Who is RAC for?</h2>
-<section class="grid">
-<div class="card"><h3>Professionals</h3><p>AML, Fraud Risk, Compliance and KYC development.</p></div>
-<div class="card"><h3>New Professionals</h3><p>Build confidence through guided practical scenarios.</p></div>
-<div class="card"><h3>Individuals</h3><p>Recognise scams and strengthen fraud awareness.</p></div>
-</section>
-<h2 class="section-title">Featured Learning</h2>
-<section class="grid">
-<div class="card"><h3>AML Essentials</h3></div>
-<div class="card"><h3>Fraud Investigations</h3></div>
-<div class="card"><h3>KYC Challenges</h3></div>
-<div class="card"><h3>Sanctions Screening</h3></div>
-</section>
-<footer>© 2026 Risk Advisory Check | Professional Learning for AML • Fraud • Compliance • KYC</footer>
-</body></html>
+
+<header>
+  <div class="container">
+    <div class="brand">Risk Advisory <span>Check</span></div>
+    <p class="tagline">
+      One real story from the news each day, the risks hiding
+      inside it, and what to do about them.
+    </p>
+  </div>
+</header>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="active">Home</a>
+    <a href="#corporate">Corporate</a>
+    <a href="#crime">Crime</a>
+    <a href="#regular-life">Regular Life</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main class="container" id="home">
+
+  <section class="intro">
+    <h2>Learn from real stories in three steps</h2>
+    <p>
+      Every day we take one story from the news and break it down
+      so you can spot the same risks in your own life or work.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step-number">1</span>
+        The story
+      </div>
+      <div class="step">
+        <span class="step-number">2</span>
+        The risks
+      </div>
+      <div class="step">
+        <span class="step-number">3</span>
+        Do and avoid
+      </div>
+    </div>
+  </section>
+
+  <section class="genres">
+    <h2>Choose a genre</h2>
+
+    <div class="genre-grid">
+
+      <a href="#corporate" class="genre corporate">
+        <h3>Corporate</h3>
+        <p>
+          Compliance breaches, debts, regulatory action
+          and fraud.
+        </p>
+        <small>Explore corporate risks →</small>
+      </a>
+
+      <a href="#crime" class="genre crime">
+        <h3>Crime</h3>
+        <p>
+          Cases that ended in a conviction, taken from
+          public court reports.
+        </p>
+        <small>Explore crime reports →</small>
+      </a>
+
+      <a href="#regular-life" class="genre regular">
+        <h3>Regular Life</h3>
+        <p>
+          Everyday situations that can affect anyone:
+          money, homes, marriage, school, work, travel and health.
+        </p>
+        <small>Explore everyday risks →</small>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="stories">
+    <h2>Latest stories</h2>
+    <p style="color:var(--muted);font-size:14px;">
+      Real events. Practical lessons. A clearer understanding of risk.
+    </p>
+
+    <div class="story-placeholder">
+      <strong>Our first stories are coming soon.</strong>
+      <p>
+        New reports will be published here, with the original
+        source and a breakdown of the story, risks and lessons.
+      </p>
+    </div>
+  </section>
+
+  <section id="corporate" class="stories">
+    <h2 class="blue">Corporate</h2>
+    <p>Business, financial, compliance and organisational risks.</p>
+  </section>
+
+  <section id="crime" class="stories">
+    <h2 class="purple">Crime</h2>
+    <p>Publicly reported criminal cases resulting in convictions.</p>
+  </section>
+
+  <section id="regular-life" class="stories">
+    <h2 class="teal">Regular Life</h2>
+    <p>Everyday risks, warning signs and practical ways to protect yourself.</p>
+  </section>
+
+  <section id="contact" class="stories">
+    <h2>Contact</h2>
+    <p>
+      For general enquiries, feedback or corrections,
+      please check back for our contact details.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      <strong>Educational use only.</strong>
+      Risk Advisory Check summarizes publicly reported events
+      to help readers think about risk. It is not professional,
+      legal, financial or security advice.
+    </p>
+    <p>
+      Details in each story should be checked against the original
+      source. Crime stories cover only cases that ended in a
+      conviction, and appeals may follow.
+    </p>
+    <p>© 2026 Risk Advisory Check</p>
+  </div>
+</footer>
+
+</body>
+</html>
